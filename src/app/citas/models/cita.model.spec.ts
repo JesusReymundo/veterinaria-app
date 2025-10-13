@@ -1,4 +1,4 @@
-import { Cita } from './citamodel';
+import { Cita } from './cita.model';
 
 describe('Cita', () => {
   it('should create an instance', () => {

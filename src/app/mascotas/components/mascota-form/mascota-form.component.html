@@ -1,0 +1,22 @@
+<div class="container mt-3">
+  <h2>Registrar Mascota</h2>
+  <form (ngSubmit)="guardar()" #formMascota="ngForm">
+    <div class="mb-3">
+      <label>Nombre</label>
+      <input [(ngModel)]="mascota.nombre" name="nombre" class="form-control" required />
+    </div>
+    <div class="mb-3">
+      <label>Especie</label>
+      <input [(ngModel)]="mascota.especie" name="especie" class="form-control" required />
+    </div>
+    <div class="mb-3">
+      <label>Edad</label>
+      <input [(ngModel)]="mascota.edad" name="edad" type="number" class="form-control" required />
+    </div>
+    <div class="mb-3">
+      <label>Dueño</label>
+      <input [(ngModel)]="mascota.dueno" name="dueno" class="form-control" required />
+    </div>
+    <button class="btn btn-success" type="submit">Guardar</button>
+  </form>
+</div>

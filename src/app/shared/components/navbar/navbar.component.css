@@ -1,0 +1,61 @@
+/* Separación visual y micro-interacciones del navbar */
+.navbar {
+  --navbar-pill-bg: rgba(255,255,255,0.12);
+  --navbar-pill-bg-hover: rgba(255,255,255,0.18);
+  --navbar-pill-bg-active: rgba(255,255,255,0.28);
+  --navbar-underline: rgba(255,255,255,0.85);
+}
+
+/* Icono/brand */
+.brand-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* Pastillas para los enlaces principales */
+.nav-link.nav-link-pill {
+  border-radius: 999px;
+  padding: .35rem .85rem;
+  transition: background-color .2s ease, transform .15s ease;
+}
+
+.nav-link.nav-link-pill:hover {
+  background-color: var(--navbar-pill-bg-hover);
+  transform: translateY(-1px);
+}
+
+.nav-link.nav-link-pill.active {
+  background-color: var(--navbar-pill-bg-active);
+  font-weight: 600;
+}
+
+/* Subrayado suave al pasar */
+.nav-link.nav-link-pill::after {
+  content: "";
+  display: block;
+  height: 2px;
+  width: 0;
+  background-color: var(--navbar-underline);
+  transition: width .2s ease;
+  margin: 0 auto;
+}
+
+.nav-link.nav-link-pill:hover::after,
+.nav-link.nav-link-pill.active::after {
+  width: 60%;
+}
+
+/* Dropdown caret animada */
+.dropdown-toggle::after {
+  transition: transform .15s ease;
+}
+.show > .dropdown-toggle::after {
+  transform: rotate(180deg);
+}
+
+/* En móviles, que los ítems respiren un poco */
+@media (max-width: 991.98px) {
+  .navbar-nav .nav-link {
+    padding: .5rem .75rem;
+  }
+}

@@ -1,18 +1,19 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { CitaService } from '../../services/cita.service';
 
 @Component({
   selector: 'app-cita-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule], // 👈 esto habilita los formularios
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './cita-form.component.html',
   styleUrls: ['./cita-form.component.css']
 })
 export class CitaFormComponent {
   citaForm: FormGroup;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private citaService: CitaService) {
     this.citaForm = this.fb.group({
       nombreMascota: ['', Validators.required],
       dueno: ['', Validators.required],
@@ -21,13 +22,11 @@ export class CitaFormComponent {
     });
   }
 
-  onSubmit() {
+  onSubmit(): void {
     if (this.citaForm.valid) {
-      console.log('Datos de la cita:', this.citaForm.value);
-      alert('Cita registrada correctamente');
+      this.citaService.registrarCita(this.citaForm.value);
       this.citaForm.reset();
-    } else {
-      alert('Completa todos los campos antes de registrar la cita');
+      alert('✅ Cita registrada correctamente');
     }
   }
 }

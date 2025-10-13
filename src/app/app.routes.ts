@@ -1,18 +1,22 @@
 import { Routes } from '@angular/router';
+import { HistorialDetalleComponent } from './historial/components/historial-detalle/historial-detalle.component';
 
 export const routes: Routes = [
+  { path: '', redirectTo: '/mascotas', pathMatch: 'full' },
+
   {
     path: 'mascotas',
-    loadChildren: () => import('./mascotas/mascotas.module').then(m => m.MascotasModule)
+    loadChildren: () =>
+      import('./mascotas/mascotas.module').then(m => m.MascotasModule)
   },
   {
     path: 'citas',
-    loadChildren: () => import('./citas/citas-module').then(m => m.CitasModule)
+    loadChildren: () =>
+      import('./citas/citas.module').then(m => m.CitasModule)
   },
   {
     path: 'historial',
-    loadChildren: () => import('./historial/historial-module').then(m => m.HistorialModule)
+    component: HistorialDetalleComponent
   },
-  { path: '', redirectTo: '/citas', pathMatch: 'full' },
-  { path: '**', redirectTo: '/citas' }
+  { path: '**', redirectTo: '/mascotas' }
 ];

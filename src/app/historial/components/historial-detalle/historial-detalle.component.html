@@ -1,0 +1,24 @@
+<div class="container mt-4">
+  <h2 class="text-primary mb-3">📘 Historial de Atención</h2>
+
+  <div *ngIf="historial.length === 0" class="alert alert-info">
+    No hay registros de historial aún.
+  </div>
+
+  <table *ngIf="historial.length > 0" class="table table-striped table-bordered">
+    <thead class="table-primary">
+      <tr>
+        <th>Mascota</th>
+        <th>Fecha</th>
+        <th>Descripción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let h of historial">
+        <td>{{ h.mascota }}</td>
+        <td>{{ h.fecha }}</td>
+        <td>{{ h.descripcion }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

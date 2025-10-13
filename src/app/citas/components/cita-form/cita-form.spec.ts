@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CitaForm } from './cita-form';
+import { CitaForm } from './cita-form.component';
 
 describe('CitaForm', () => {
   let component: CitaForm;

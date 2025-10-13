@@ -1,0 +1,5 @@
+<div class="container mt-4">
+  <h2>Módulo de Mascotas</h2>
+  <app-mascota-form (registrada)="onRegistrada()"></app-mascota-form>
+  <app-mascota-list [mascotas]="mascotas" (eliminar)="onEliminar($event)"></app-mascota-list>
+</div>

@@ -1,0 +1,36 @@
+<div class="card mt-4">
+  <div class="card-body">
+    <h4 class="card-title">Lista de Mascotas</h4>
+
+    <div *ngIf="mascotas.length === 0" class="alert alert-info">
+      Aún no hay mascotas registradas.
+    </div>
+
+    <table *ngIf="mascotas.length > 0" class="table table-striped">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Especie</th>
+          <th>Edad</th>
+          <th>Dueño</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of mascotas">
+          <td>{{ m.nombre }}</td>
+          <td>{{ m.especie }}</td>
+          <td>{{ m.edad }}</td>
+          <td>{{ m.dueno }}</td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-danger" (click)="eliminar(m.id!)">
+            Eliminar
+            </button>
+
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

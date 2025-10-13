@@ -1,1 +1,29 @@
-<p>citas-agenda works!</p>
+<div class="container mt-4">
+  <h2 class="mb-3 text-primary fw-semibold">
+    📅 Agenda de Citas
+  </h2>
+
+  <!-- Mensaje si no hay citas -->
+  <div *ngIf="citas.length === 0" class="alert alert-info mt-3 text-center shadow-sm">
+    No hay citas registradas por el momento.
+  </div>
+
+  <!-- Listado de citas -->
+  <div class="list-group mt-3 shadow-sm rounded-3 overflow-hidden">
+    <div
+      *ngFor="let c of citas"
+      class="list-group-item d-flex justify-content-between align-items-center cita-item"
+      [appResaltar]="c.fecha"
+    >
+      <div>
+        <strong class="text-dark">{{ c.nombreMascota }}</strong> — 
+        <span class="text-secondary">{{ c.dueno }}</span><br>
+        <small class="text-muted">{{ c.fecha | fechaBonita }} • {{ c.hora }}</small>
+      </div>
+
+      <button class="btn btn-sm btn-outline-danger ms-2" (click)="eliminar(c.id!)">
+        <i class="bi bi-trash"></i> Eliminar
+      </button>
+    </div>
+  </div>
+</div>

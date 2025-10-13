@@ -1,28 +1,88 @@
-# 🐾 Veterinaria App – Evaluación Parcial  
-### Desarrollo de Interfaces 3 – IDAT / UTP
+# 🐾 Veterinaria App — Gestión de Mascotas y Citas
+
+Aplicación web desarrollada con **Angular 20** para administrar mascotas, citas veterinarias e historial clínico.  
+Incluye arquitectura modular, componentes standalone, pipe personalizado, directiva, y carga de datos en memoria (LocalStorage).
 
 ---
 
-## 📘 Descripción General
+## 🧩 1. Arquitectura del Proyecto
 
-**Veterinaria App** es una aplicación web desarrollada con **Angular + TypeScript** que permite **digitalizar el proceso de atención** de una clínica veterinaria en crecimiento.  
-El proyecto fue creado siguiendo los lineamientos de la **rúbrica oficial del curso**, aplicando **programación orientada a objetos (POO)**, **componentes reutilizables**, **arquitectura modular**, y **buenas prácticas de desarrollo frontend**.
+Estructura principal:
+
+src/
+├─ app/
+│ ├─ core/ # Servicios globales
+│ ├─ shared/ # Componentes, pipes y directivas reutilizables
+│ │ ├─ components/navbar/ # Menú principal
+│ │ ├─ directives/ # Directiva 'Resaltar'
+│ │ └─ pipes/ # Pipe 'FechaBonita'
+│ ├─ mascotas/ # Módulo Mascotas
+│ ├─ citas/ # Módulo Citas
+│ └─ historial/ # Módulo Historial
+│
+├─ assets/ # Imágenes y evidencias
+└─ styles.css # Estilos globales
+
+
 
 ---
 
-## 🎯 Objetivo del Proyecto
+## 🧠 2. Funcionalidades
 
-Optimizar el flujo de atención en la clínica veterinaria mediante una solución web que permita:
-
-1. Registrar nuevas mascotas y sus dueños.  
-2. Agendar y visualizar citas en un calendario.  
-3. Consultar el historial médico por mascota.  
+| Módulo      | Descripción                                                                 |
+|--------------|------------------------------------------------------------------------------|
+| 🐶 **Mascotas** | Registro, listado y eliminación de mascotas. |
+| 📅 **Citas**     | Registro de citas, vista de agenda y eliminación. Resalta las citas del día actual. |
+| 📘 **Historial** | Muestra intervenciones médicas y desparasitaciones registradas. |
 
 ---
 
-## 🧱 Arquitectura del Proyecto
+## 🧱 3. Tecnologías utilizadas
 
-El sistema está dividido en **módulos independientes** para asegurar escalabilidad y mantenibilidad:
+- **Angular 20** (standalone components)
+- **TypeScript** (POO, interfaces, tipado fuerte)
+- **Bootstrap 5.3** (UI responsiva)
+- **LocalStorage API** (persistencia en memoria)
+- **Pipes y Directivas personalizadas**
+
+---
+
+## 🧩 4. Componentes personalizados
+
+### 🪄 Pipe — `FechaBonitaPipe`
+Formatea fechas ISO a formato legible:
+> `2025-10-16` → `16 de octubre de 2025`
+
+Código:
+```typescript
+{{ cita.fecha | fechaBonita }}
 
 
+✨ Directiva — ResaltarDirective
 
+Resalta visualmente las citas del día actual:
+
+<div [appResaltar]="c.fecha">...</div>
+
+
+🔸 Fondo amarillo suave
+🔸 Animación de parpadeo
+🔸 Borde lateral y sombra sutil
+
+🧩 5. Capturas de ejecución
+
+📸 Evidencias visuales de ejecución del sistema:
+
+Navbar funcional con menú desplegable para citas.
+
+Lista de mascotas cargadas automáticamente.
+
+Agenda de citas con pipe y directiva aplicada.
+
+Historial clínico de ejemplo.
+
+
+![Inicio](src/assets/inicio.png)
+![Mascotas](src/assets/mascotas.png)
+![Citas](src/assets/citas.png)
+![Historial](src/assets/historial.png)
