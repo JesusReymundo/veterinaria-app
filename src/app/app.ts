@@ -1,14 +1,13 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
+import { ModalContainerComponent } from './shared/ui/modal/modal-container.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NavbarComponent],
+  imports: [CommonModule, RouterOutlet, NavbarComponent, ModalContainerComponent],
   templateUrl: './app.html',
-  styleUrls: ['./app.css']
 })
-export class App {
-  protected readonly title = signal('Veterinaria App');
-}
+export class App {}

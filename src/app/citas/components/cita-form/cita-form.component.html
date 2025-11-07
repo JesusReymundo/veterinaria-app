@@ -1,29 +1,76 @@
-<div class="container mt-4">
-  <h2>Registrar Cita</h2>
-  <form [formGroup]="citaForm" (ngSubmit)="onSubmit()" class="mt-3">
-    <div class="mb-3">
-      <label class="form-label">Nombre de la Mascota</label>
-      <input type="text" formControlName="nombreMascota" class="form-control" />
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">Registrar Cita</h5>
+
+    <!-- Identificación por DNI o Registro -->
+    <div class="row g-2 align-items-end">
+      <div class="col-12 col-md-6">
+        <label class="form-label">DNI del dueño o Registro (p. ej. PET-000123)</label>
+        <div class="input-group">
+          <input class="form-control" [(ngModel)]="dniOrRegistro" name="dniOrRegistro" />
+          <button class="btn btn-outline-primary" type="button" (click)="buscarMascotas()">Buscar</button>
+        </div>
+      </div>
     </div>
 
-    <div class="mb-3">
-      <label class="form-label">Dueño</label>
-      <input type="text" formControlName="dueno" class="form-control" />
+    <!-- Resultados -->
+    <div class="mt-3" *ngIf="opciones.length > 0">
+      <div class="small text-muted mb-1">Selecciona una mascota:</div>
+      <div class="list-group">
+        <button
+          type="button"
+          class="list-group-item list-group-item-action d-flex justify-content-between"
+          *ngFor="let m of opciones"
+          (click)="seleccionar(m)"
+          [class.active]="mascotaSeleccionada?.id === m.id">
+          <div>
+            <div class="fw-semibold">{{ m.nombre }} <span class="text-muted">({{ m.especie }})</span></div>
+            <div class="text-muted">Reg: {{ m.registroId }} • Dueño: {{ m.dueno }} • DNI {{ m.dniDueno }}</div>
+          </div>
+          <span class="badge bg-primary align-self-center">Elegir</span>
+        </button>
+      </div>
     </div>
 
-    <div class="mb-3">
-      <label class="form-label">Fecha</label>
-      <input type="date" formControlName="fecha" class="form-control" />
+    <!-- Resumen mascota elegida -->
+    <div class="alert alert-info mt-3" *ngIf="mascotaSeleccionada">
+      <div class="fw-semibold">{{ mascotaSeleccionada.nombre }} • {{ mascotaSeleccionada.especie }}</div>
+      <div class="small">Reg: {{ mascotaSeleccionada.registroId }} — Dueño: {{ mascotaSeleccionada.dueno }} (DNI {{ mascotaSeleccionada.dniDueno || '—' }})</div>
     </div>
 
-    <div class="mb-3">
-      <label class="form-label">Hora</label>
-      <input type="time" formControlName="hora" class="form-control" />
+    <hr>
+
+    <!-- Datos de la cita -->
+    <div class="row g-3">
+      <div class="col-12 col-md-3">
+        <label class="form-label">Fecha</label>
+        <input type="date" class="form-control" [(ngModel)]="fecha" name="fecha" />
+      </div>
+      <div class="col-12 col-md-3">
+        <label class="form-label">Hora</label>
+        <input type="time" class="form-control" [(ngModel)]="hora" name="hora" />
+      </div>
+      <div class="col-12 col-md-6">
+        <label class="form-label">Motivo</label>
+        <div class="input-group">
+          <select class="form-select" [(ngModel)]="motivo" name="motivo">
+            <option value="">— Seleccionar —</option>
+            <option *ngFor="let m of motivosPredef" [value]="m">{{ m }}</option>
+          </select>
+          <span class="input-group-text">o</span>
+          <input class="form-control" placeholder="Escribir otro motivo…" [(ngModel)]="motivo" name="motivoLibre" />
+        </div>
+      </div>
+      <div class="col-12">
+        <label class="form-label">Notas</label>
+        <textarea rows="2" class="form-control" [(ngModel)]="notas" name="notas"></textarea>
+      </div>
     </div>
 
-    <button class="btn btn-primary" type="submit" [disabled]="citaForm.invalid">
-      Guardar Cita
-    </button>
-  </form>
+    <div class="mt-3 d-flex gap-2">
+      <button class="btn btn-success" (click)="guardar()" [disabled]="guardando">Guardar cita</button>
+      <button class="btn btn-outline-secondary" (click)="limpiar()" [disabled]="guardando">Limpiar</button>
+    </div>
+  </div>
 </div>
 

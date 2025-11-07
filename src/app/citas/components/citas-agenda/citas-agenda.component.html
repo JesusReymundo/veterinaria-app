@@ -1,29 +1,118 @@
-<div class="container mt-4">
-  <h2 class="mb-3 text-primary fw-semibold">
-    📅 Agenda de Citas
-  </h2>
-
-  <!-- Mensaje si no hay citas -->
-  <div *ngIf="citas.length === 0" class="alert alert-info mt-3 text-center shadow-sm">
-    No hay citas registradas por el momento.
+<div class="container my-4">
+  <!-- Barra superior: navegación de mes -->
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <button class="btn btn-sm btn-outline-secondary" (click)="cambiarMes(-1)" aria-label="Mes anterior">«</button>
+    <h5 class="mb-0 text-capitalize">{{ tituloMes() }}</h5>
+    <button class="btn btn-sm btn-outline-secondary" (click)="cambiarMes(1)" aria-label="Mes siguiente">»</button>
   </div>
 
-  <!-- Listado de citas -->
-  <div class="list-group mt-3 shadow-sm rounded-3 overflow-hidden">
-    <div
-      *ngFor="let c of citas"
-      class="list-group-item d-flex justify-content-between align-items-center cita-item"
-      [appResaltar]="c.fecha"
-    >
-      <div>
-        <strong class="text-dark">{{ c.nombreMascota }}</strong> — 
-        <span class="text-secondary">{{ c.dueno }}</span><br>
-        <small class="text-muted">{{ c.fecha | fechaBonita }} • {{ c.hora }}</small>
+  <!-- CALENDARIO -->
+  <div class="calendar card">
+    <!-- Encabezado: días de semana -->
+    <div class="calendar-grid calendar-head">
+      <div *ngFor="let d of diasSemana" class="calendar-head-cell">
+        {{ d }}
       </div>
+    </div>
 
-      <button class="btn btn-sm btn-outline-danger ms-2" (click)="eliminar(c.id!)">
-        <i class="bi bi-trash"></i> Eliminar
+    <!-- Celdas: días del mes -->
+    <div class="calendar-grid calendar-body">
+      <button
+        *ngFor="let c of celdasMes"
+        type="button"
+        class="calendar-cell"
+        [class.out]="!c.inMonth"
+        [class.today]="c.isToday"
+        [class.active]="fechaFiltro === c.iso"
+        (click)="seleccionarDia(c.iso)"
+        [attr.aria-pressed]="fechaFiltro === c.iso"
+      >
+        <span class="calendar-daynum">{{ c.day }}</span>
+
+        <span *ngIf="c.count > 0" class="calendar-badge" [attr.aria-label]="c.count + ' citas'">
+          {{ c.count }}
+        </span>
+
+        <!-- Resumen mini para pantallas grandes -->
+        <div class="calendar-mini d-none d-lg-block" *ngIf="c.count > 0">
+          <div *ngFor="let s of c.sample" class="mini-dot"></div>
+        </div>
       </button>
     </div>
   </div>
+
+  <!-- Filtros bajo calendario -->
+  <div class="row g-2 my-3">
+    <div class="col-auto">
+      <input type="date" class="form-control form-control-sm" [(ngModel)]="fechaFiltro" />
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-sm btn-outline-secondary" (click)="limpiarFecha()">Quitar fecha</button>
+    </div>
+    <div class="col">
+      <input class="form-control form-control-sm" placeholder="Buscar por nombre, DNI, motivo..."
+             [(ngModel)]="query" />
+    </div>
+  </div>
+
+  <!-- LISTA DE CITAS -->
+  <div *ngFor="let c of citasFiltradas(); trackBy: trackById" class="card mb-2 shadow-sm">
+    <div class="card-body py-2">
+      <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+        <div class="flex-grow-1">
+          <div class="fw-semibold">
+            {{ c.mascotaNombre }} — {{ c.dueno }}
+            <span class="badge ms-2"
+                  [class.bg-secondary]="c.estado === 'PENDIENTE'"
+                  [class.bg-success]="c.estado === 'ATENDIDA'"
+                  [class.bg-danger]="c.estado === 'CANCELADA'">
+              {{ c.estado | titlecase }}
+            </span>
+          </div>
+          <div class="text-muted small">
+            {{ c.fecha | fechaBonita }} • {{ c.hora }} • {{ c.motivo || '—' }}
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <select class="form-select form-select-sm" [(ngModel)]="estadoTmp[c.id!]" (ngModelChange)="cambiarEstado(c.id!, $event)">
+            <option value="PENDIENTE">Pendiente</option>
+            <option value="ATENDIDA">Atendida</option>
+            <option value="CANCELADA">Cancelada</option>
+          </select>
+
+          <div class="dropdown">
+            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">⋮</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <button class="dropdown-item" (click)="abrirModalDetalle(c)">Ver detalle</button>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <button class="dropdown-item text-danger" (click)="eliminar(c.id!)">Eliminar</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal reutilizable -->
+  <app-modal #detalleModal [title]="modalTitulo">
+    <ng-container modalBody>
+      <div *ngIf="citaSeleccionada">
+        <div class="mb-2"><strong>Mascota:</strong> {{ citaSeleccionada.mascotaNombre }}</div>
+        <div class="mb-2"><strong>Dueño:</strong> {{ citaSeleccionada.dueno }} (DNI {{ citaSeleccionada.dniDueno }})</div>
+        <div class="mb-2"><strong>Fecha/Hora:</strong> {{ citaSeleccionada.fecha | fechaBonita }} — {{ citaSeleccionada.hora }}</div>
+        <div class="mb-2"><strong>Motivo:</strong> {{ citaSeleccionada.motivo || '—' }}</div>
+        <div class="mb-2"><strong>Notas:</strong> {{ citaSeleccionada.notas || '—' }}</div>
+        <div class="mb-2"><strong>Estado:</strong> {{ citaSeleccionada.estado }}</div>
+        <div class="small text-muted">Registro: {{ citaSeleccionada.registroId }}</div>
+      </div>
+    </ng-container>
+    <ng-container modalFooter>
+      <button class="btn btn-primary" (click)="detalleModal.close()">Cerrar</button>
+    </ng-container>
+  </app-modal>
 </div>

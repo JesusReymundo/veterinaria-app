@@ -1,0 +1,20 @@
+.card-title { font-weight: 700; }
+.mt-0_75 { margin-top: .75rem; }
+
+.is-invalid { animation: shake .2s linear 0s 2; }
+
+@keyframes shake {
+  0% { transform: translateX(0) }
+  25% { transform: translateX(-2px) }
+  50% { transform: translateX(2px) }
+  75% { transform: translateX(-2px) }
+  100% { transform: translateX(0) }
+}
+
+/* Botones radios bonitos (btn-check + label ya lo hace bootstrap, esto refuerza) */
+.btn-check:checked + .btn {
+  color: #fff;
+}
+
+/* Modal */
+.modal-content { border-radius: 1rem; }

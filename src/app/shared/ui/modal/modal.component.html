@@ -1,0 +1,16 @@
+<div class="modal-backdrop" *ngIf="isOpen" (click)="close()"></div>
+
+<div class="modal-wrapper" *ngIf="isOpen">
+  <div class="modal-card" [class.sm]="size==='sm'" [class.lg]="size==='lg'">
+    <div class="modal-header">
+      <h5 class="mb-0">{{ title }}</h5>
+      <button type="button" class="btn-close" (click)="close()"></button>
+    </div>
+    <div class="modal-body">
+      <ng-content></ng-content>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" (click)="close()">Cerrar</button>
+    </div>
+  </div>
+</div>

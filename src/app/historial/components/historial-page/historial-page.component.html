@@ -1,0 +1,106 @@
+<div class="container py-3">
+
+  <div class="d-flex align-items-center mb-3">
+    <span class="me-2">📘</span>
+    <h4 class="mb-0">Historial de Atención</h4>
+  </div>
+
+  <!-- Búsqueda: DNI o ID de registro -->
+  <div class="row g-2 align-items-center mb-3">
+    <div class="col-12 col-md-6">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Buscar por DNI del cliente o ID de registro (p.ej. PET-000003)"
+        [(ngModel)]="query" />
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-outline-secondary" (click)="limpiarBusqueda()">
+        Limpiar
+      </button>
+    </div>
+  </div>
+
+  <!-- Acordeón por dueño -->
+  <div class="accordion" id="accOwners">
+    <div class="accordion-item" *ngFor="let o of owners()">
+      <h2 class="accordion-header">
+        <button
+          class="accordion-button"
+          type="button"
+          [class.collapsed]="expandedDni() !== o.dni"
+          (click)="toggleOwner(o.dni)">
+          <strong class="me-2">{{ o.nombre }}</strong>
+          <span class="text-muted">• DNI {{ o.dni }}</span>
+          <span class="ms-auto badge bg-primary">{{ totalAtencionesOwner(o.dni) }}</span>
+        </button>
+      </h2>
+
+      <div
+        class="accordion-collapse collapse"
+        [class.show]="expandedDni() === o.dni"
+        data-bs-parent="#accOwners">
+        <div class="accordion-body">
+
+          <!-- Chips de mascotas -->
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <button
+              *ngFor="let m of o.mascotas"
+              type="button"
+              class="btn"
+              [class.btn-outline-primary]="selectedRegistro() !== m.registroId"
+              [class.btn-primary]="selectedRegistro() === m.registroId"
+              (click)="seleccionarMascota(m.registroId)">
+              {{ m.nombre }} <span class="text-muted">• {{ m.especie }}</span>
+              <span class="badge bg-light text-dark ms-2">
+                {{ totalAtencionesMascota(m.registroId) }}
+              </span>
+            </button>
+          </div>
+
+          <!-- Tabla de atenciones -->
+          <ng-container *ngIf="selectedRegistro(); else seleccione">
+            <div class="small text-muted mb-2">
+              Registro: <code>{{ selectedRegistro() }}</code>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-sm table-bordered align-middle">
+                <thead class="table-primary">
+                  <tr>
+                    <th style="width: 160px;">Fecha</th>
+                    <th>Descripción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let a of atencionesDeSeleccion()">
+                    <td>{{ a.fecha }}</td>
+                    <td>{{ a.descripcion }}</td>
+                  </tr>
+                  <tr *ngIf="atencionesDeSeleccion().length === 0">
+                    <td colspan="2" class="text-center text-muted py-3">
+                      No hay atenciones registradas para este registro.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </ng-container>
+
+          <ng-template #seleccione>
+            <div class="alert alert-info mb-0">
+              Selecciona una <strong>mascota</strong> para ver sus atenciones.
+            </div>
+          </ng-template>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sin resultados -->
+  <div *ngIf="owners().length === 0" class="alert alert-warning mt-3">
+    No se encontraron dueños o mascotas para el criterio ingresado.
+  </div>
+
+</div>

@@ -1,75 +1,93 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top" role="navigation" aria-label="Main navigation">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
   <div class="container-fluid">
-    <!-- Brand -->
-    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/" aria-label="Inicio">
-      <span class="brand-icon">🐾</span>
-      <span class="fw-bold">Aplicación Veterinaria</span>
+    <a class="navbar-brand" routerLink="/">
+      <span class="me-2">🐾</span> Aplicación Veterinaria
     </a>
 
-    <!-- Toggler (mobile) -->
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navbarNav"
-      aria-controls="navbarNav"
-      aria-expanded="false"
-      aria-label="Abrir menú"
-    >
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topnav">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- Links -->
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-
+    <div id="topnav" class="collapse navbar-collapse">
+      <!-- Menú principal (solo si hay sesión) -->
+      <ul class="navbar-nav me-auto" *ngIf="isLoggedIn">
         <!-- Mascotas -->
-        <li class="nav-item">
-          <a
-            class="nav-link nav-link-pill"
-            routerLink="/mascotas"
-            routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: true }"
-            aria-current="page"
-          >
-            🐶 Mascotas
-          </a>
-        </li>
-
-        <!-- Citas (dropdown) -->
         <li class="nav-item dropdown">
-          <a
-            class="nav-link dropdown-toggle nav-link-pill"
-            href="#"
-            id="navbarDropdownCitas"
-            role="button"
-            data-bs-toggle="dropdown"
-            aria-expanded="false"
-          >
-            📅 Citas
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Mascotas
           </a>
-          <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="navbarDropdownCitas">
+          <ul class="dropdown-menu">
             <li>
-              <a class="dropdown-item" routerLink="/citas/agenda">Ver agenda</a>
+              <a class="dropdown-item"
+                 routerLink="/mascotas/registrar"
+                 routerLinkActive="active"
+                 [routerLinkActiveOptions]="{ exact: true }">
+                Registrar
+              </a>
             </li>
             <li>
-              <a class="dropdown-item" routerLink="/citas/form">Registrar nueva</a>
+              <a class="dropdown-item"
+                 routerLink="/mascotas/registros"
+                 routerLinkActive="active">
+                Registros
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Citas -->
+        <li class="nav-item dropdown ms-2">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Citas
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item"
+                 routerLink="/citas/generar"
+                 routerLinkActive="active">
+                Generar
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item"
+                 routerLink="/citas/agenda"
+                 routerLinkActive="active">
+                Ver agenda
+              </a>
             </li>
           </ul>
         </li>
 
         <!-- Historial -->
-        <li class="nav-item">
-          <a
-            class="nav-link nav-link-pill"
-            routerLink="/historial"
-            routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: true }"
-          >
-            📘 Historial
+        <li class="nav-item ms-2">
+          <a class="nav-link"
+             routerLink="/historial"
+             routerLinkActive="active">
+            Historial
           </a>
         </li>
+      </ul>
 
+      <!-- Lado derecho: usuario / login -->
+      <ul class="navbar-nav ms-auto">
+        <!-- Si está logueado, mostrar usuario y botón salir -->
+        <li class="nav-item dropdown" *ngIf="isLoggedIn; else linkLogin">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <span class="me-1">👤</span>{{ (user$ | async)?.nombre || (user$ | async)?.username || 'Usuario' }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <button class="dropdown-item" (click)="logout()">Salir</button>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Si NO está logueado, mostrar Ingresar -->
+        <ng-template #linkLogin>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/login" routerLinkActive="active">Ingresar</a>
+          </li>
+        </ng-template>
       </ul>
     </div>
   </div>

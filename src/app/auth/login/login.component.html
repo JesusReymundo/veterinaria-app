@@ -1,0 +1,60 @@
+<div class="container py-3">
+  <div class="d-flex align-items-center mb-2">
+    <span class="me-2">🔵</span>
+    <h4 class="m-0">Historial de Atención</h4>
+  </div>
+
+  <div class="d-flex gap-2 mb-3">
+    <input class="form-control"
+           placeholder="Buscar por DNI del cliente o ID de registro (p.ej. PET-000003)"
+           [(ngModel)]="filtro()"
+           (ngModelChange)="filtro.set($event)" />
+    <button class="btn btn-outline-secondary" (click)="limpiar()">Limpiar</button>
+  </div>
+
+  <div class="list-group shadow-sm">
+    <div *ngFor="let g of gruposFiltrados(); trackBy: trackByDni" class="list-group-item">
+      <div class="d-flex justify-content-between align-items-center"
+           (click)="toggle(g.dni)" style="cursor: pointer;">
+        <div>
+          <strong>{{ g.dueno }}</strong>
+          <span class="text-muted ms-2">• DNI {{ g.dni }}</span>
+        </div>
+        <span class="badge bg-light text-dark">{{ g.mascotas.length }}</span>
+      </div>
+
+      <div *ngIf="estados()[g.dni]?.abierto" class="mt-2 ps-3 border-start">
+        <div class="d-flex flex-wrap gap-2 mb-2">
+          <button *ngFor="let m of g.mascotas; trackBy: trackByReg"
+                  class="btn btn-sm btn-outline-primary"
+                  (click)="verMascota(m.registroId)">
+            {{ m.nombre }} <span class="text-muted">({{ m.especie }})</span>
+          </button>
+        </div>
+
+        <div *ngIf="selRegistro() as reg" class="card">
+          <div class="card-header small">
+            Registro: <span class="fw-semibold">{{ reg }}</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm table-striped mb-0">
+              <thead class="table-primary">
+                <tr><th style="width: 160px;">Fecha</th><th>Descripción</th></tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let a of atencionesSel">
+                  <td>{{ a.fecha }}</td>
+                  <td>{{ a.descripcion || '—' }}</td>
+                </tr>
+                <tr *ngIf="atencionesSel.length === 0">
+                  <td colspan="2" class="text-center text-muted py-3">Sin atenciones registradas.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

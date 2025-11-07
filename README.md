@@ -80,9 +80,7 @@ Lista de mascotas cargadas automáticamente.
 Agenda de citas con pipe y directiva aplicada.
 
 Historial clínico de ejemplo.
-
-
-![Inicio](src/assets/inicio.png)
 ![Mascotas](src/assets/mascotas.png)
 ![Citas](src/assets/citas.png)
 ![Historial](src/assets/historial.png)
+
