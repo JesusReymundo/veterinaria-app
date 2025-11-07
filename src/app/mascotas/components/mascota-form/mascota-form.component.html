@@ -1,22 +1,96 @@
-<div class="container mt-3">
-  <h2>Registrar Mascota</h2>
-  <form (ngSubmit)="guardar()" #formMascota="ngForm">
-    <div class="mb-3">
-      <label>Nombre</label>
-      <input [(ngModel)]="mascota.nombre" name="nombre" class="form-control" required />
-    </div>
-    <div class="mb-3">
-      <label>Especie</label>
-      <input [(ngModel)]="mascota.especie" name="especie" class="form-control" required />
-    </div>
-    <div class="mb-3">
-      <label>Edad</label>
-      <input [(ngModel)]="mascota.edad" name="edad" type="number" class="form-control" required />
-    </div>
-    <div class="mb-3">
-      <label>Dueño</label>
-      <input [(ngModel)]="mascota.dueno" name="dueno" class="form-control" required />
-    </div>
-    <button class="btn btn-success" type="submit">Guardar</button>
-  </form>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Registrar Mascota</h5>
+
+    <form #formMascota="ngForm" (ngSubmit)="guardar(formMascota)" novalidate>
+      <!-- Dueño -->
+      <div class="row g-3 mb-2">
+        <div class="col-md-6">
+          <label class="form-label">Dueño *</label>
+          <input class="form-control" name="dueno" required
+                 [(ngModel)]="formData.dueno" />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">DNI</label>
+          <input class="form-control" name="dni"
+                 [(ngModel)]="formData.dniDueno" />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Teléfono</label>
+          <input class="form-control" name="telefono"
+                 [(ngModel)]="formData.telefono" />
+        </div>
+      </div>
+
+      <div class="row g-3 mb-2">
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <input class="form-control" type="email" name="email"
+                 [(ngModel)]="formData.email" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Dirección</label>
+          <input class="form-control" name="direccion"
+                 [(ngModel)]="formData.direccion" />
+        </div>
+      </div>
+
+      <!-- Mascota -->
+      <div class="row g-3 mb-2">
+        <div class="col-md-4">
+          <label class="form-label">Nombre *</label>
+          <input class="form-control" name="nombre" required
+                 [(ngModel)]="formData.nombre" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Especie *</label>
+          <select class="form-select" name="especie" required
+                  [(ngModel)]="formData.especie">
+            <option value="" disabled>Seleccione</option>
+            <option *ngFor="let e of ['Perro','Gato','Conejo','Ave','Otro']" [value]="e">{{ e }}</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Raza</label>
+          <input class="form-control" name="raza"
+                 [(ngModel)]="formData.raza" />
+        </div>
+      </div>
+
+      <div class="row g-3 mb-2">
+        <div class="col-md-4">
+          <label class="form-label">Sexo</label>
+          <select class="form-select" name="sexo"
+                  [(ngModel)]="formData.sexo">
+            <option value="M">Macho</option>
+            <option value="H">Hembra</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Color</label>
+          <input class="form-control" name="color"
+                 [(ngModel)]="formData.color" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Edad (años)</label>
+          <input class="form-control" type="number" min="0" name="edad"
+                 [(ngModel)]="formData.edad" />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Notas</label>
+        <textarea class="form-control" rows="2" name="notas"
+                  [(ngModel)]="formData.notas" placeholder="Alergias, comportamiento, etc."></textarea>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-success" type="submit" [disabled]="guardando || formMascota.invalid">
+          <span class="spinner-border spinner-border-sm me-2" *ngIf="guardando"></span>
+          Guardar
+        </button>
+        <button class="btn btn-outline-secondary" type="reset" [disabled]="guardando">Limpiar</button>
+      </div>
+    </form>
+  </div>
 </div>

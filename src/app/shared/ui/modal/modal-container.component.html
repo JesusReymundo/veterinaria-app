@@ -1,0 +1,32 @@
+<ng-container *ngIf="modal.modal$ | async as m">
+  <div class="modal-backdrop fade show"></div>
+
+  <div class="modal d-block" tabindex="-1" (click)="onBackdropClick($event)">
+    <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
+      <div class="modal-content shadow">
+        <div class="modal-header">
+          <h5 class="modal-title">{{ m.title }}</h5>
+          <button type="button" class="btn-close" aria-label="Close"
+                  (click)="modal.resolveCurrent(m.kind === 'info')"></button>
+        </div>
+
+        <div class="modal-body" *ngIf="m.message">
+          <p class="mb-0">{{ m.message }}</p>
+        </div>
+
+        <div class="modal-footer">
+          <button *ngIf="m.kind === 'confirm'"
+                  type="button" class="btn btn-outline-secondary"
+                  (click)="modal.resolveCurrent(false)">
+            {{ m.cancelText || 'Cancelar' }}
+          </button>
+
+          <button type="button" class="btn btn-primary"
+                  (click)="modal.resolveCurrent(true)">
+            {{ m.okText || 'Aceptar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>

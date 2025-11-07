@@ -1,0 +1,17 @@
+.toast-area {
+  position: fixed;
+  top: 1rem; right: 1rem;
+  display: flex; flex-direction: column;
+  gap: .5rem; z-index: 2000;
+}
+.toast-item {
+  min-width: 260px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.12);
+  border-radius: .5rem;
+  padding: .6rem .8rem;
+  animation: slideIn .18s ease-out;
+}
+@keyframes slideIn {
+  from { transform: translateY(-6px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}

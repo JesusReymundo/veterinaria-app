@@ -1,0 +1,18 @@
+<div class="toast-area">
+  <div
+    *ngFor="let t of toasts; trackBy: trackByToast"
+    class="toast-item alert"
+    [ngClass]="{
+      'alert-success': t.type==='success',
+      'alert-info': t.type==='info',
+      'alert-warning': t.type==='warning',
+      'alert-danger': t.type==='danger'
+    }"
+    role="alert"
+  >
+    <div class="d-flex align-items-start">
+      <div class="me-2">{{ t.message }}</div>
+      <button class="btn-close" (click)="dismiss(t.id)"></button>
+    </div>
+  </div>
+</div>

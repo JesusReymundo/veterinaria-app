@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { MascotaService } from '../../services/mascota.service';
 import { Mascota } from '../../models/mascota.model';
+import { ModalService } from '../../../shared/ui/modal/modal.service';
 
 @Component({
   selector: 'app-mascota-form',
@@ -12,13 +13,54 @@ import { Mascota } from '../../models/mascota.model';
   styleUrls: ['./mascota-form.component.css']
 })
 export class MascotaFormComponent {
-  mascota: Mascota = { nombre: '', especie: '', edad: 0, dueno: '' };
 
-  constructor(private mascotaService: MascotaService) {}
+  @Output() registrada = new EventEmitter<Mascota>();
 
-  guardar(): void {
-    this.mascotaService.registrarMascota(this.mascota);
-    this.mascota = { nombre: '', especie: '', edad: 0, dueno: '' }; // limpia form
-    alert('Mascota registrada con éxito 🐶🐱');
+  // Lo que espera tu HTML: formData.*
+  formData: Mascota = {
+    dueno: '',
+    dniDueno: '',
+    telefono: '',
+    email: '',
+    direccion: '',
+    nombre: '',
+    especie: '',
+    raza: '',
+    sexo: 'M',
+    color: '',
+    edad: 0,
+    notas: ''
+  };
+
+  especies = ['Perro', 'Gato', 'Conejo', 'Ave', 'Otro'];
+
+  guardando = false;
+
+  constructor(
+    private mascotas: MascotaService,
+    private modal: ModalService
+  ) {}
+
+  async guardar(form: NgForm): Promise<void> {
+    if (form.invalid) {
+      await this.modal.openInfo('Formulario incompleto', 'Completa los campos obligatorios.');
+      return;
+    }
+
+    this.guardando = true;
+    try {
+      const creada = this.mascotas.registrarMascota(this.formData);
+      this.registrada.emit(creada);
+      form.resetForm({
+        sexo: 'M',
+        edad: 0
+      });
+      await this.modal.openInfo(
+        'Registro exitoso',
+        `Mascota registrada con ID ${creada.registroId}.`
+      );
+    } finally {
+      this.guardando = false;
+    }
   }
 }

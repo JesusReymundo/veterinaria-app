@@ -1,36 +1,118 @@
-<div class="card mt-4">
+<div class="card shadow-sm">
   <div class="card-body">
-    <h4 class="card-title">Lista de Mascotas</h4>
-
-    <div *ngIf="mascotas.length === 0" class="alert alert-info">
-      Aún no hay mascotas registradas.
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="mb-0">Registros de Mascotas</h5>
+      <span class="badge bg-secondary">{{ mascotasFiltradas.length }} registros</span>
     </div>
 
-    <table *ngIf="mascotas.length > 0" class="table table-striped">
-      <thead>
-        <tr>
-          <th>Nombre</th>
-          <th>Especie</th>
-          <th>Edad</th>
-          <th>Dueño</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let m of mascotas">
-          <td>{{ m.nombre }}</td>
-          <td>{{ m.especie }}</td>
-          <td>{{ m.edad }}</td>
-          <td>{{ m.dueno }}</td>
-          <td class="text-end">
-            <button class="btn btn-sm btn-outline-danger" (click)="eliminar(m.id!)">
-            Eliminar
-            </button>
+    <input
+      class="form-control mb-3"
+      placeholder="Buscar por ID, registro, nombre, especie, dueño o DNI…"
+      [(ngModel)]="filtro" />
 
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="list-group">
+      <div
+        class="list-group-item list-group-item-action"
+        *ngFor="let m of mascotasFiltradas; trackBy: trackById">
+
+        <!-- Vista normal -->
+        <div *ngIf="editId !== m.id">
+          <div class="d-flex justify-content-between">
+            <div>
+              <div class="small text-uppercase text-muted">Registro</div>
+              <div class="fw-semibold">{{ m.registroId }}</div>
+            </div>
+            <div>
+              <button class="btn btn-sm btn-outline-primary me-2" (click)="editar(m)">Editar</button>
+              <button class="btn btn-sm btn-outline-danger" (click)="eliminar(m.id)">Eliminar</button>
+            </div>
+          </div>
+
+          <div class="mt-2">
+            <div class="fw-semibold">
+              {{ m.nombre }} <span class="text-muted">({{ m.especie }})</span>
+            </div>
+            <div class="text-muted">
+              Dueño: {{ m.dueno }} • DNI {{ m.dniDueno }}
+            </div>
+            <div class="text-muted">Edad: {{ m.edad }}</div>
+            <div class="text-muted" *ngIf="m.raza || m.color">
+              {{ m.raza || '—' }} <span *ngIf="m.color">• {{ m.color }}</span>
+            </div>
+            <div class="text-muted" *ngIf="m.email || m.telefono">
+              {{ m.email || '—' }} <span *ngIf="m.telefono">• {{ m.telefono }}</span>
+            </div>
+            <div class="text-muted" *ngIf="m.direccion">{{ m.direccion }}</div>
+            <div class="text-muted" *ngIf="m.notas">Notas: {{ m.notas }}</div>
+          </div>
+        </div>
+
+        <!-- Modo edición -->
+        <form *ngIf="editId === m.id" (ngSubmit)="guardarEdicion()" novalidate>
+          <div class="row g-2">
+            <div class="col-12 col-md-3">
+              <label class="form-label small mb-1">Nombre</label>
+              <input class="form-control" [(ngModel)]="editModel.nombre" name="nombre" required />
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label small mb-1">Especie</label>
+              <select class="form-select" [(ngModel)]="editModel.especie" name="especie" required>
+                <option *ngFor="let e of especies" [value]="e">{{ e }}</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label small mb-1">Raza</label>
+              <input class="form-control" [(ngModel)]="editModel.raza" name="raza" />
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label small mb-1">Sexo</label>
+              <select class="form-select" [(ngModel)]="editModel.sexo" name="sexo">
+                <option [ngValue]="'M'">Macho</option>
+                <option [ngValue]="'H'">Hembra</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-2">
+              <label class="form-label small mb-1">Color</label>
+              <input class="form-control" [(ngModel)]="editModel.color" name="color" />
+            </div>
+            <div class="col-12 col-md-2">
+              <label class="form-label small mb-1">Edad (años)</label>
+              <input type="number" min="0" class="form-control" [(ngModel)]="editModel.edad" name="edad" />
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label small mb-1">Dueño</label>
+              <input class="form-control" [(ngModel)]="editModel.dueno" name="dueno" required />
+            </div>
+            <div class="col-12 col-md-2">
+              <label class="form-label small mb-1">DNI</label>
+              <input class="form-control" [(ngModel)]="editModel.dniDueno" name="dniDueno" />
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label small mb-1">Email</label>
+              <input type="email" class="form-control" [(ngModel)]="editModel.email" name="email" />
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label small mb-1">Teléfono</label>
+              <input class="form-control" [(ngModel)]="editModel.telefono" name="telefono" />
+            </div>
+            <div class="col-12 col-md-9">
+              <label class="form-label small mb-1">Dirección</label>
+              <input class="form-control" [(ngModel)]="editModel.direccion" name="direccion" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small mb-1">Notas</label>
+              <textarea rows="2" class="form-control" [(ngModel)]="editModel.notas" name="notas"></textarea>
+            </div>
+          </div>
+
+          <div class="mt-2 d-flex gap-2">
+            <button class="btn btn-sm btn-success" type="submit">Guardar</button>
+            <button class="btn btn-sm btn-outline-secondary" type="button" (click)="cancelarEdicion()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 </div>
-
