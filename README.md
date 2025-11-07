@@ -1,88 +1,143 @@
-# 🐾 Veterinaria App — Gestión de Mascotas y Citas
+# Aplicación Veterinaria (Angular – Standalone Components)
 
-Aplicación web desarrollada con **Angular 20** para administrar mascotas, citas veterinarias e historial clínico.  
-Incluye arquitectura modular, componentes standalone, pipe personalizado, directiva, y carga de datos en memoria (LocalStorage).
+**Curso:** Desarrollo de Interfaces 3  
+**Institución:** IDAT  
+**Grupo:** 4 (colocar nombres)  
+**Docente:** Jesus Ventura
+
+Aplicación SPA para gestión de **mascotas**, **citas** y **historial de atenciones** con autenticación simple. Construida en **Angular** (standalone components), **Bootstrap** y **LocalStorage** como persistencia de demo.
 
 ---
 
-## 🧩 1. Arquitectura del Proyecto
+## 🚀 Características principales
 
-Estructura principal:
+- **Login / Logout** con **AuthGuard** para proteger rutas.
+- **Módulo Mascotas**
+  - Registrar mascotas (datos de dueño y mascota).
+  - Listado con búsqueda, **edición inline** y **eliminación**.
+  - ID de registro legible para cruzar con citas.
+- **Módulo Citas**
+  - Generar cita vinculada a una mascota (por ID de registro).
+  - **Agenda mensual** (grid 7×6) con contador de citas por día.
+  - Cambio de **estado**: PENDIENTE, ATENDIDA, CANCELADA.
+  - **Modal reutilizable** (confirmación / detalle).
+- **Historial**
+  - Enfoque por **dueño → mascotas → atenciones**.
+  - Buscador por **DNI** del dueño o **ID de registro**.
+- **UX**: toasts, autofocus, pipe de fecha legible.
+
+---
+
+## 🔐 Credenciales de demo
+
+- **Usuario:** `admin`  
+- **Contraseña:** `admin`
+
+> El estado de sesión se guarda en `localStorage`. Cierra sesión con el botón **Salir** del navbar.
+
+---
+
+## 🧭 Rutas principales
+
+- `/login` – Inicio de sesión (pública).
+- `/mascotas/registrar` – Registro de mascota (protegida).
+- `/mascotas/registros` – Base de datos de mascotas (protegida).
+- `/citas/generar` – Crear nueva cita (protegida).
+- `/citas/agenda` – Agenda mensual y listado (protegida).
+- `/historial` – Dueño → mascotas → atenciones (protegida).
+
+---
+
+## 🏗️ Arquitectura (resumen)
+
+- **Standalone Components** (sin módulos NgModule).
+- **Servicios**:
+  - `AuthService` – login/logout/flag de sesión.
+  - `MascotaService` – CRUD en LocalStorage para mascotas.
+  - `CitaService` – CRUD en LocalStorage para citas y helpers (`countByDate`, `updateEstado`, etc.).
+  - `ToastService` – notificaciones.
+- **Reutilizables**:
+  - `ModalComponent` – `open()` / `close()` + `<ng-content>`.
+  - `ToastContainerComponent` – render de toasts del servicio.
+  - `AutoFocusDirective` – enfoque automático en inputs.
+  - `fechaBonita` – pipe/helper para fechas (YYYY-MM-DD → legible).
+- **Utilidades**:
+  - `id.util.ts` – generación de IDs legibles por fecha/random.
+
+---
+
+## 🗂️ Estructura de carpetas (resumen)
 
 src/
 ├─ app/
-│ ├─ core/ # Servicios globales
-│ ├─ shared/ # Componentes, pipes y directivas reutilizables
-│ │ ├─ components/navbar/ # Menú principal
-│ │ ├─ directives/ # Directiva 'Resaltar'
-│ │ └─ pipes/ # Pipe 'FechaBonita'
-│ ├─ mascotas/ # Módulo Mascotas
-│ ├─ citas/ # Módulo Citas
-│ └─ historial/ # Módulo Historial
-│
-├─ assets/ # Imágenes y evidencias
-└─ styles.css # Estilos globales
+│ ├─ auth/ # login, auth service, guard
+│ ├─ shared/ # modal, toast, directivas, pipes, navbar
+│ ├─ mascotas/ # registrar + registros
+│ ├─ citas/ # generar + agenda mensual
+│ ├─ historial/ # dueño → mascotas → atenciones
+│ ├─ app.routes.ts # rutas con guards
+│ └─ styles.css # estilos (Bootstrap importado en index.html)
+└─ index.html
 
+yaml
+Copiar código
 
-
----
-
-## 🧠 2. Funcionalidades
-
-| Módulo      | Descripción                                                                 |
-|--------------|------------------------------------------------------------------------------|
-| 🐶 **Mascotas** | Registro, listado y eliminación de mascotas. |
-| 📅 **Citas**     | Registro de citas, vista de agenda y eliminación. Resalta las citas del día actual. |
-| 📘 **Historial** | Muestra intervenciones médicas y desparasitaciones registradas. |
+> **Importante**: incluir `.gitignore` con `node_modules/`, `dist/` y archivos temporales.
 
 ---
 
-## 🧱 3. Tecnologías utilizadas
+## 🛠️ Requisitos
 
-- **Angular 20** (standalone components)
-- **TypeScript** (POO, interfaces, tipado fuerte)
-- **Bootstrap 5.3** (UI responsiva)
-- **LocalStorage API** (persistencia en memoria)
-- **Pipes y Directivas personalizadas**
+- **Node.js** 18+ (recomendado LTS)
+- **Angular CLI** 18+  
+  ```bash
+  npm i -g @angular/cli
+▶️ Instalación y ejecución
+bash
+Copiar código
+# 1) Instalar dependencias
+npm install
 
----
+# 2) Servidor de desarrollo
+npm run start
+# o
+ng serve
 
-## 🧩 4. Componentes personalizados
+# Abrir en el navegador:
+http://localhost:4200/
+🧪 Datos de prueba recomendados
+Registrar al menos 2 dueños con 2–3 mascotas.
 
-### 🪄 Pipe — `FechaBonitaPipe`
-Formatea fechas ISO a formato legible:
-> `2025-10-16` → `16 de octubre de 2025`
+Generar 3–5 citas distribuidas en el mes (días distintos).
 
-Código:
-```typescript
-{{ cita.fecha | fechaBonita }}
+Cambiar estados de algunas citas (ATENDIDA / CANCELADA).
 
+Usar el DNI y ID de registro para validar el historial.
 
-✨ Directiva — ResaltarDirective
+🧩 Decisiones de diseño
+LocalStorage para persistencia rápida en la demo (fácil inspección).
 
-Resalta visualmente las citas del día actual:
+Modal/Toast reutilizable para estandarizar feedback al usuario.
 
-<div [appResaltar]="c.fecha">...</div>
+Standalone Angular por simplicidad y velocidad de carga.
 
+🐞 Problemas conocidos / mejoras
+No hay backend real (pendiente API REST).
 
-🔸 Fondo amarillo suave
-🔸 Animación de parpadeo
-🔸 Borde lateral y sombra sutil
+Validaciones básicas (ampliar: DNI, email, duplicados).
 
-🧩 5. Capturas de ejecución
+Subida/gestión de imágenes (pendiente).
 
-📸 Evidencias visuales de ejecución del sistema:
-
-Navbar funcional con menú desplegable para citas.
-
-Lista de mascotas cargadas automáticamente.
-
-Agenda de citas con pipe y directiva aplicada.
-
-Historial clínico de ejemplo.
+Exportar historial a PDF/Excel (pendiente).
 
 
-![Inicio](src/assets/inicio.png)
-![Mascotas](src/assets/mascotas.png)
-![Citas](src/assets/citas.png)
-![Historial](src/assets/historial.png)
+👥 Autores
+Grupo 4 — (colocar nombres)
+
+Integrantes:
+•	Reymundo Roman Jesus Alberto
+•	Reyes Zarate Leomarc
+•	Álvarez Rodríguez Luis Eduardo
+•	Puscan Condori Christian Robert
+
+
